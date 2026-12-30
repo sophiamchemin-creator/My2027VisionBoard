@@ -1,0 +1,109 @@
+.speaker div p:first-child{font-weight:700;color:#355932}
+dialog.lesson,dialog.digging,dialog.bloomPage{text-align:center;gap:.75em}
+.lessonPaper{background:repeating-linear-gradient(transparent 0,transparent calc(1.6em - 1px),#acc7ac 1.6em),#fffbef;border-radius:.25em;border-left:4px double #e99a81;padding:.8em 1em;line-height:1.6;box-shadow:1px 4px 6px #63401624}
+.lessonPaper strong,.bloomCaption{color:#89512b;font-weight:bold}
+.lessonPaper p{margin-top:.5em}
+.questionLine{font-weight:bold}
+.answers{display:grid;gap:.5em;width:100%}
+.lesson small:empty{display:none}
+.quiet{border:0;box-shadow:none;background:transparent;padding:.2em .6em;text-decoration:underline}
+.digScene{width:min(100%,48vh);image-rendering:pixelated;border-radius:.7em;border:3px solid #76472c}
+.digLabel{font-weight:700}
+.digging progress{width:80%;height:1em;accent-color:#508539}
+.digging .gold{min-width:7em}
+dialog.bloomPage{width:min(94%,45em);background:radial-gradient(#d4b97b4d 1px,transparent 1.4px) 0 0/14px 14px,#fff9e9;gap:.65em}
+.bloomDisplay{position:relative;width:100%;height:clamp(115px,25vh,200px);flex:none}
+.bloomPlant{height:52%;image-rendering:pixelated;position:absolute;bottom:0;left:50%;translate:-50%;animation:bud .45s both;transform-origin:bottom}
+.bloomKeepsakes{display:flex;justify-content:center;position:absolute;left:0;right:0;top:2%;height:59%}
+.bloomKeepsakes img{width:11.5%;max-height:100%;height:auto;aspect-ratio:.85;object-fit:cover;align-self:start;background:white;border:.2em solid white;border-bottom-width:.65em;margin:0 -.33%;box-shadow:0 2px 6px #4c321d62;transform:translateY(var(--rise)) rotate(var(--angle));animation:unfold .65s var(--delay) both;transition:scale .2s}
+.bloomKeepsakes img:hover{scale:1.4;z-index:2}
+.bloomKeepsakes img{max-width:calc(var(--card-width) + .65%);flex-shrink:0}
+@keyframes bud{from{scale:.15}to{scale:1}}
+@keyframes unfold{0%{transform:translate(var(--from),14vh) rotate(15deg) scale(.05);opacity:0}50%{opacity:1}85%{transform:translateY(var(--rise)) rotate(var(--angle)) scale(1.13)}}
+.bloomPage label{width:95%}
+.bloomPage textarea{resize:none;padding:.4em}
+.page:has(#board){gap:.6em;background:linear-gradient(90deg,#fff6c822 50%,transparent 50%) 0 0/28px 28px,linear-gradient(#fff6c822 50%,transparent 50%) 0 0/28px 28px,#9ebf8b}
+#board{border:0;box-shadow:0 6px 12px #392d223d;width:min(96%,122vh);border-radius:13px;cursor:grab}
+#board:active{cursor:grabbing}
+#board+.edit{font-size:.8em}
+#board+.edit button{padding:.48em .75em}
+@media(max-width:550px){
+ .bloomKeepsakes img{width:13%;margin:0 -1.2%;border-width:2px;border-bottom-width:5px}
+ .bloomPage .presets{gap:.35em}
+ .bloomPage .presets button{padding:.55em}
+ .bloomPage .actions{font-size:.92em}
+ #board+.edit{font-size:.94em}
+}
+@media(max-height:475px){dialog.bloomPage{gap:.35em;padding:.65em}.bloomDisplay{height:80px}.bloomKeepsakes img{width:8%}.bloomPage textarea{height:3.3em}.bloomPage button{padding:.35em .6em}}
+@media(prefers-reduced-motion:reduce){.bloomKeepsakes img,.bloomPlant{animation:none}}
+
+/* A letter at the gate and a matching keepsake at the end of the year. */
+dialog.invitation,.finale{
+ background:radial-gradient(#c9945125 1px,transparent 1.4px) 0 0/14px 14px,#fff8df;
+ border:3px solid #70442a;outline:1px dashed #d09558;outline-offset:-.65em;
+ box-shadow:inset 0 0 0 4px #ffe5a6,0 5px #78492b,0 12px 40px #19372269;
+ border-radius:16px;color:#493b2c
+}
+dialog.invitation{width:min(92%,36em);padding:1.6em 2em;gap:.66em;align-items:flex-start}
+.postmark{color:#90512e;font-size:.74em;font-weight:bold;letter-spacing:.13em;text-transform:uppercase}
+.invitation h2{font-size:1.72em;margin-top:-.2em;max-width:88%}
+.seal{position:absolute;width:3.25em;top:1.25em;right:1.6em;image-rendering:pixelated;transform:rotate(9deg);border:3px dotted #fff7dc;background:#cfe8b1;outline:1px solid #997041;box-shadow:2px 3px 0 #91653836}
+.salutation,.signed{font:italic bold 1.12em Georgia,serif;color:#42633c}
+.signed{text-align:right}
+.invitation button{align-self:center;margin-top:.25em}
+.mapProgress{text-align:center;color:#8b4b28}
+.bloomHint{color:#48633c}
+.shower{position:absolute;inset:0;overflow:hidden;background:#22552f54;pointer-events:none}
+.finale{position:relative;width:min(92%,37em);margin:auto;flex:none;text-align:center;display:flex;align-items:center;flex-direction:column;padding:1.3em 1.5em;gap:.42em}
+.finale h1{font-size:2.2em;line-height:1.04;color:#2d643d;text-shadow:0 2px #fbd98d;outline:0}
+.finale strong{color:#884623;font-size:1.1em}
+.bouquet{height:3em;max-width:85%;image-rendering:pixelated;animation:bud .55s both;transform-origin:bottom}
+.finishedBoard{width:min(98%,55vh);height:auto;box-shadow:0 .26em .6em #5a2f184a;border-radius:.55em;transform:rotate(-2deg);margin:-.3em 0 .45em;animation:unfoldBoard .6s both}
+@keyframes unfoldBoard{from{opacity:0;transform:translateY(.6em) scale(.9) rotate(3deg)}}
+.finale .closing{max-width:30em;line-height:1.32}
+.finale .signed{font-size:1em;text-align:center}
+.finale .actions{margin-top:.45em}
+@media(max-width:550px){
+ dialog.invitation{padding:1.4em;gap:.6em}
+ .invitation h2{font-size:1.42em}
+ .invitation .postmark{max-width:80%;letter-spacing:.08em}
+ .seal{width:2.5em;right:1.1em}
+ .finale{padding:1.35em 1.1em}
+ .finale h1{font-size:1.9em}
+ .finale .actions button{padding:.55em .65em}
+ .finale .postmark{letter-spacing:.08em}
+ .boardLabel{display:none}
+}
+@media(max-height:520px) and (min-aspect-ratio:5/4){
+ .finale{font-size:13px;gap:.28em;padding:1em}
+ .bouquet{height:2.25em}
+ .finishedBoard{width:min(44%,47vh)}
+ .finale .actions button{padding:.32em .65em}
+}
+.journal button.quiet{background:none;color:#3d6133;justify-self:start}
+@media(max-width:310px){
+ .finale{padding:1.15em .92em;gap:.3em}
+ .finale .actions{gap:.4em;font-size:.9em}
+ .finale h1{font-size:1.7em}
+}
+@media(max-height:330px) and (min-aspect-ratio:5/4){
+ .finale .bouquet{display:none}
+ .finishedBoard{margin:.3em 0}
+}
+
+/* The same wish follows the player from the letter to the task and journal. */
+.wishList{list-style:none;margin:0;padding:.58em 0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:.65em .85em;border-block:1px dashed #d5ab74}
+.wishList li{display:grid;grid-template-columns:auto 1fr;column-gap:.5em;line-height:1.24;align-content:center}
+.wishList canvas{grid-row:1/3;align-self:center;width:1.75em;image-rendering:pixelated}
+.wishList strong,.wishNote,.taskWish{color:#396438;font-weight:bold}
+.wishList span{font-size:.86em;margin-top:.18em}
+.task{width:max-content;flex-direction:column;gap:.1em;line-height:1.24;padding:.45em 1em}
+.taskWish{font-size:.86em}
+@media(max-width:550px){
+ .wishList{grid-template-columns:1fr;gap:.5em}
+ .wishList canvas{width:1.6em}
+ .invitation .wishList span{margin:0;font-size:.94em}
+}
+@media(max-height:520px) and (min-aspect-ratio:5/4){
+ .task{padding:.28em .9em;bottom:1.9%}
+}
